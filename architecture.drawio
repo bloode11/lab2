@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="История счетов" id="accounts">
+    <mxGraphModel pageWidth="1200" pageHeight="570" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell vertex="1" parent="1" id="2" value="&lt;div style=&quot;font-size:22px;font-weight:bold;margin-bottom:12px&quot;&gt;PostgreSQL&lt;/div&gt;&lt;div style=&quot;line-height:1.55&quot;&gt;База bank&lt;br&gt;Таблица public.accounts&lt;/div&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=17;fontColor=#20344A;fillColor=#DFEEFF;strokeColor=#608BBC;strokeWidth=1.6;">
+          <mxGeometry x="40" y="55" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" id="3" value="&lt;div style=&quot;font-size:22px;font-weight:bold;margin-bottom:12px&quot;&gt;Debezium&lt;/div&gt;&lt;div style=&quot;line-height:1.55&quot;&gt;Коннектор accounts&lt;br&gt;Снимок и изменения из WAL&lt;/div&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=17;fontColor=#20344A;fillColor=#F0E6FF;strokeColor=#9977BE;strokeWidth=1.6;">
+          <mxGeometry x="460" y="55" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" id="4" value="&lt;div style=&quot;font-size:22px;font-weight:bold;margin-bottom:12px&quot;&gt;Kafka&lt;/div&gt;&lt;div style=&quot;line-height:1.55&quot;&gt;Топик bank.public.accounts&lt;br&gt;6 событий: r, r, u, u, c, d&lt;/div&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=17;fontColor=#20344A;fillColor=#FFEACF;strokeColor=#C78F4A;strokeWidth=1.6;">
+          <mxGeometry x="880" y="55" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" id="5" value="&lt;div style=&quot;font-size:22px;font-weight:bold;margin-bottom:12px&quot;&gt;Spark&lt;/div&gt;&lt;div style=&quot;line-height:1.55&quot;&gt;Формирует историю SCD 2&lt;br&gt;5 версий для 3 счетов&lt;/div&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=17;fontColor=#20344A;fillColor=#FFDFE5;strokeColor=#C4788B;strokeWidth=1.6;">
+          <mxGeometry x="880" y="365" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" id="6" value="&lt;div style=&quot;font-size:22px;font-weight:bold;margin-bottom:12px&quot;&gt;Iceberg и MinIO&lt;/div&gt;&lt;div style=&quot;line-height:1.55&quot;&gt;Таблица scd.dim.accounts&lt;br&gt;Каталог Lakekeeper&lt;/div&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=17;fontColor=#20344A;fillColor=#DBF4E6;strokeColor=#5A9D7D;strokeWidth=1.6;">
+          <mxGeometry x="460" y="365" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" id="7" value="&lt;div style=&quot;font-size:22px;font-weight:bold;margin-bottom:12px&quot;&gt;Trino&lt;/div&gt;&lt;div style=&quot;line-height:1.55&quot;&gt;Счёт № 101 на 01.03.2025&lt;br&gt;Владелец: 11, статус: ACTIVE&lt;/div&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=17;fontColor=#20344A;fillColor=#DBF3FA;strokeColor=#509BAF;strokeWidth=1.6;">
+          <mxGeometry x="40" y="365" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell edge="1" parent="1" id="8" source="2" target="3" value="Снимок и WAL" style="endArrow=block;html=0;fontSize=16;fontFamily=Arial;fontColor=#20344A;strokeColor=#43566A;strokeWidth=1.6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" parent="1" id="9" source="3" target="4" value="События CDC" style="endArrow=block;html=0;fontSize=16;fontFamily=Arial;fontColor=#20344A;strokeColor=#43566A;strokeWidth=1.6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" parent="1" id="10" source="4" target="5" value="Изменения счетов" style="endArrow=block;html=0;fontSize=16;fontFamily=Arial;fontColor=#20344A;strokeColor=#43566A;strokeWidth=1.6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-92" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" parent="1" id="11" source="5" target="6" value="Версии счетов" style="endArrow=block;html=0;fontSize=16;fontFamily=Arial;fontColor=#20344A;strokeColor=#43566A;strokeWidth=1.6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell edge="1" parent="1" id="12" source="6" target="7" value="История" style="endArrow=block;html=0;fontSize=16;fontFamily=Arial;fontColor=#20344A;strokeColor=#43566A;strokeWidth=1.6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
